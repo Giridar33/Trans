@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KMS Transports – Delivering Energy, Connecting India</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdf8e8;
+    --bg2: #fffdf2;
+    --gold: #c8922a;
+    --gold2: #e8b84b;
+    --navy: #16213e;
+    --text: #2d2d2d;
+    --muted: #666;
+    --border: #e8dfc0;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family:'Raleway',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+
+  /* NAV */
+  nav {
+    background:var(--navy); position:sticky; top:0; z-index:200;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 5%; box-shadow:0 2px 24px rgba(0,0,0,.35);
+  }
+  .nav-logo { display:flex; align-items:center; gap:14px; padding:13px 0; text-decoration:none; }
+  .nav-emblem {
+    width:48px; height:48px; border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--gold2));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Bebas Neue'; font-size:20px; color:var(--navy); font-weight:900;
+    box-shadow:0 0 0 3px rgba(200,146,42,.25); flex-shrink:0;
+  }
+  .nav-brand span { font-family:'Bebas Neue'; font-size:24px; color:#fff; letter-spacing:2px; display:block; line-height:1; }
+  .nav-brand small { font-size:10px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; }
+  nav ul { list-style:none; display:flex; gap:28px; }
+  nav ul a { color:#ccc; text-decoration:none; font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; transition:color .2s; }
+  nav ul a:hover { color:var(--gold); }
+  .nav-btn {
+    background:linear-gradient(135deg,var(--gold),var(--gold2));
+    color:var(--navy); padding:10px 24px; border-radius:2px;
+    font-weight:800; font-size:12px; letter-spacing:1.5px; text-transform:uppercase;
+    text-decoration:none; transition:opacity .2s;
+  }
+  .nav-btn:hover { opacity:.85; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, rgba(10, 14, 26, 0.85) 0%, rgba(15, 52, 96, 0.8) 55%, rgba(22, 73, 122, 0.85) 100%), url('1.jpeg') center/cover no-repeat;
+    color:#fff; padding:100px 5% 90px; position:relative; overflow:hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0;
+    background:repeating-linear-gradient(45deg,transparent,transparent 50px,rgba(255,255,255,.015) 50px,rgba(255,255,255,.015) 100px);
+  }
+  .hero-inner { max-width:680px; position:relative; z-index:1; }
+  .hero-tag { font-size:11px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:18px; }
+  .hero h1 { font-family:'Bebas Neue'; font-size:clamp(54px,8vw,100px); line-height:.92; letter-spacing:2px; margin-bottom:24px; }
+  .hero h1 em { color:var(--gold); font-style:normal; display:block; }
+  .hero p { font-size:16px; line-height:1.85; color:rgba(255,255,255,.72); max-width:520px; margin-bottom:38px; }
+  .btn {
+    display:inline-block; padding:14px 36px;
+    background:linear-gradient(135deg,var(--gold),var(--gold2));
+    color:var(--navy); font-weight:800; font-size:12px; letter-spacing:2px;
+    text-transform:uppercase; text-decoration:none; border-radius:2px;
+    box-shadow:0 6px 24px rgba(200,146,42,.4); transition:transform .2s,box-shadow .2s;
+  }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 10px 32px rgba(200,146,42,.5); }
+  .hero-deco {
+    position:absolute; right:4%; top:50%; transform:translateY(-50%);
+    font-family:'Bebas Neue'; font-size:clamp(100px,18vw,220px);
+    color:rgba(255,255,255,.04); letter-spacing:-8px; pointer-events:none; line-height:1;
+  }
+
+  /* SECTION */
+  section { padding:84px 5%; }
+  .sec-label { font-size:11px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:10px; }
+  .sec-title { font-family:'Bebas Neue'; font-size:clamp(34px,5vw,58px); color:var(--navy); letter-spacing:1px; margin-bottom:14px; line-height:1; }
+  .sec-sub { color:var(--muted); font-size:15px; line-height:1.85; max-width:600px; margin-bottom:52px; }
+  .divider { width:60px; height:4px; background:linear-gradient(90deg,var(--gold),var(--gold2)); border-radius:2px; margin-bottom:16px; }
+
+  /* TRUSTED BY */
+  .trusted { background:var(--navy); padding:40px 5%; }
+  .trusted-label { text-align:center; font-size:11px; letter-spacing:4px; text-transform:uppercase; color:rgba(255,255,255,.4); margin-bottom:28px; font-weight:600; }
+  .trusted-logos { display:flex; align-items:center; justify-content:center; gap:32px; flex-wrap:wrap; }
+  .tl-chip {
+    color:#fff; font-family:'Bebas Neue'; font-size:18px; letter-spacing:2px;
+    opacity:.55; transition:opacity .2s,border-color .2s,color .2s; padding:10px 20px;
+    border:1px solid rgba(255,255,255,.12); border-radius:3px;
+  }
+  .tl-chip:hover { opacity:1; border-color:var(--gold); color:var(--gold); }
+
+  /* ABOUT */
+  .about { background:var(--bg2); }
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+  .about p { color:var(--muted); font-size:15px; line-height:1.85; margin-bottom:16px; }
+  .about-stats { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:32px; }
+  .stat-box { background:var(--bg); border:1px solid var(--border); padding:24px 20px; border-radius:4px; border-left:4px solid var(--gold); }
+  .stat-box .num { font-family:'Bebas Neue'; font-size:44px; color:var(--navy); line-height:1; }
+  .stat-box .lbl { font-size:11px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin-top:4px; }
+  .timeline { margin-top:8px; }
+  .tl-item { padding:20px 0 20px 28px; border-left:2px solid var(--border); position:relative; }
+  .tl-item::before { content:''; position:absolute; left:-7px; top:24px; width:12px; height:12px; border-radius:50%; background:var(--gold); border:2px solid #fff; box-shadow:0 0 0 2px var(--gold); }
+  .tl-year { font-family:'Bebas Neue'; font-size:20px; color:var(--gold); letter-spacing:2px; }
+  .tl-item h4 { font-size:14px; font-weight:700; color:var(--navy); margin:4px 0 6px; }
+  .tl-item p { font-size:13px; color:var(--muted); line-height:1.7; }
+  .leadership { margin-top:28px; background:linear-gradient(135deg,var(--navy),#0f3460); border-radius:8px; padding:28px; color:#fff; }
+  .leadership h4 { font-family:'Bebas Neue'; font-size:22px; letter-spacing:1px; color:var(--gold); margin-bottom:8px; }
+  .leadership p { font-size:14px; color:rgba(255,255,255,.7); line-height:1.7; }
+
+  /* SERVICES */
+  .services { background:var(--bg); }
+  .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; }
+  .service-card { background:#fff; border:1px solid var(--border); border-radius:6px; position:relative; overflow:hidden; transition:transform .25s,box-shadow .25s; display:flex; flex-direction:column; }
+  .service-card .content { padding: 30px; flex-grow: 1; }
+  .service-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--gold),var(--gold2)); transform:scaleX(0); transform-origin:left; transition:transform .3s; }
+  .service-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(0,0,0,.1); }
+  .service-card:hover::after { transform:scaleX(1); }
+  .service-icon { font-size:38px; margin-bottom:18px; }
+  .service-card h3 { font-family:'Bebas Neue'; font-size:24px; color:var(--navy); letter-spacing:1px; margin-bottom:12px; }
+  .service-card p { font-size:14px; color:var(--muted); line-height:1.75; }
+
+  /* CUSTOMERS */
+  .customers { background:var(--bg2); }
+  .customers-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+  .customer-card {
+    background:#fff; border:1px solid var(--border); border-radius:8px;
+    padding:32px 20px; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:14px; min-height:170px;
+    transition:transform .25s,box-shadow .25s;
+  }
+  .customer-card:hover { transform:translateY(-5px); box-shadow:0 14px 36px rgba(0,0,0,.1); }
+  .customer-card span { font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); font-weight:700; text-align:center; }
+  .customer-extra { grid-column:1/-1; background:#fff; border:1px solid var(--border); border-radius:8px; padding:28px 32px; display:flex; align-items:center; gap:20px; }
+  .customer-extra .cex-icon { font-size:36px; }
+  .customer-extra h4 { font-family:'Bebas Neue'; font-size:20px; color:var(--navy); letter-spacing:1px; margin-bottom:6px; }
+  .customer-extra p { font-size:14px; color:var(--muted); line-height:1.7; }
+
+  /* FLEET */
+  .fleet { background:var(--bg); }
+  .fleet-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+  .fleet-card { background:#fff; border:1px solid var(--border); border-radius:6px; text-align:center; transition:transform .2s,box-shadow .2s; overflow:hidden; display:flex; flex-direction:column; }
+  .fleet-card .content { padding: 24px; flex-grow: 1; }
+  .fleet-card:hover { transform:translateY(-4px); box-shadow:0 10px 28px rgba(0,0,0,.08); }
+  .fleet-icon { font-size:42px; margin-bottom:14px; }
+  .fleet-card h3 { font-family:'Bebas Neue'; font-size:22px; color:var(--navy); letter-spacing:1px; margin-bottom:8px; }
+  .fleet-card p { font-size:13px; color:var(--muted); line-height:1.7; }
+  .fleet-tag { display:inline-block; margin-top:12px; padding:4px 12px; background:linear-gradient(135deg,var(--gold),var(--gold2)); color:var(--navy); font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; border-radius:2px; }
+
+  /* SAFETY */
+  .safety { background:var(--navy); color:#fff; }
+  .safety .sec-title { color:#fff; }
+  .safety .sec-sub { color:rgba(255,255,255,.6); }
+  .safety-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:24px; }
+  .safety-item { padding:28px; border:1px solid rgba(255,255,255,.1); border-radius:6px; background:rgba(255,255,255,.05); transition:background .2s; }
+  .safety-item:hover { background:rgba(255,255,255,.08); }
+  .safety-item .si { font-size:32px; margin-bottom:14px; }
+  .safety-item h4 { font-family:'Bebas Neue'; font-size:20px; letter-spacing:1px; color:var(--gold); margin-bottom:8px; }
+  .safety-item p { font-size:13px; color:rgba(255,255,255,.6); line-height:1.75; }
+  .safety-footer { margin-top:48px; text-align:center; padding:32px; border:1px solid rgba(200,146,42,.3); border-radius:8px; background:rgba(200,146,42,.07); }
+  .safety-footer p { font-size:16px; color:rgba(255,255,255,.75); line-height:1.8; max-width:600px; margin:0 auto; font-style:italic; }
+
+  /* CONTACT */
+  .contact { background:var(--bg2); }
+  .contact-grid { display:grid; grid-template-columns:1fr 1.1fr; gap:60px; align-items:start; }
+  .offices { display:grid; gap:24px; }
+  .office-card { background:#fff; border:1px solid var(--border); border-radius:8px; padding:28px; border-top:4px solid var(--gold); }
+  .office-card h3 { font-family:'Bebas Neue'; font-size:22px; color:var(--navy); letter-spacing:1px; margin-bottom:4px; }
+  .office-badge { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:16px; display:block; }
+  .office-card address { font-style:normal; font-size:14px; color:var(--muted); line-height:1.8; }
+  .contact-people { margin-top:16px; }
+  .cp { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border); font-size:14px; }
+  .cp:last-child { border-bottom:none; }
+  .cp .name { color:var(--navy); font-weight:700; }
+  .cp .num { color:var(--gold); font-weight:600; }
+  .contact-form { background:#fff; border:1px solid var(--border); border-radius:8px; padding:36px; }
+  .contact-form h3 { font-family:'Bebas Neue'; font-size:26px; color:var(--navy); margin-bottom:24px; letter-spacing:1px; }
+  .form-group { margin-bottom:18px; }
+  .form-group label { display:block; font-size:11px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:var(--navy); margin-bottom:7px; }
+  .form-group input, .form-group textarea, .form-group select { width:100%; padding:12px 14px; border:1px solid var(--border); border-radius:4px; font-family:'Raleway'; font-size:14px; color:var(--text); background:var(--bg); outline:none; transition:border-color .2s; }
+  .form-group input:focus, .form-group textarea:focus { border-color:var(--gold); }
+  .form-group textarea { height:110px; resize:vertical; }
+  .btn-full { width:100%; text-align:center; cursor:pointer; border:none; display:block; }
+  .form-note { font-size:12px; color:var(--muted); margin-top:12px; text-align:center; }
+
+  /* FOOTER */
+  footer { background:#080c18; color:rgba(255,255,255,.45); padding:36px 5%; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; font-size:13px; }
+  .ft-logo { font-family:'Bebas Neue'; font-size:24px; color:var(--gold); letter-spacing:2px; }
+  .ft-sub { margin-top:4px; font-size:12px; color:rgba(255,255,255,.3); }
+  footer a { color:var(--gold); text-decoration:none; }
+
+  @media(max-width:900px) {
+    .about-grid,.contact-grid { grid-template-columns:1fr; }
+    .customers-grid { grid-template-columns:repeat(2,1fr); }
+    nav ul,.nav-btn { display:none; }
+    .hero-deco { display:none; }
+    .customer-extra { flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <div class="nav-emblem">KMS</div>
+    <div class="nav-brand">
+      <span>KMS Transports</span>
+      <small>Delivering Energy, Connecting India</small>
+    </div>
+  </a>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#fleet">Fleet</a></li>
+    <li><a href="#safety">Safety</a></li>
+    <li><a href="#contact">Contact Us</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Get a Quote</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-tag">Trusted Petroleum &amp; Logistics Partner Since 1970</div>
+    <h1>Delivering Energy,<em>Connecting India</em></h1>
+    <p>KMS Transports is a leading logistics company headquartered in Namakkal, Tamil Nadu, specialising in Bulk LPG transportation, general cargo, and reefer logistics — backed by 125+ vehicles and 200+ trained professionals.</p>
+    <a href="#contact" class="btn">Get a Quote</a>
+  </div>
+  <div class="hero-deco">KMS</div>
+</section>
+
+<!-- TRUSTED BY -->
+<div class="trusted">
+  <div class="trusted-label">Trusted by Industry Leaders — Energy &amp; Industrial Sectors</div>
+  <div class="trusted-logos">
+    <div class="tl-chip">IOCL</div>
+    <div class="tl-chip">BPCL</div>
+    <div class="tl-chip">HPCL</div>
+    <div class="tl-chip">Confidence Petroleum</div>
+    <div class="tl-chip">Bottlers &amp; Factories</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <div class="sec-label">Who We Are</div>
+      <div class="divider"></div>
+      <div class="sec-title">About KMS Transports</div>
+      <img src="2.jpeg" alt="About KMS Transports" style="width:100%; border-radius:8px; margin-bottom:24px; box-shadow:0 8px 24px rgba(0,0,0,0.1); object-fit:cover; max-height:300px;">
+      <p>KMS Transports is a trusted logistics and transportation company headquartered in <strong>Namakkal, Tamil Nadu</strong>, with a strong operational presence across India.</p>
+      <p>With over five decades of experience, we provide reliable transport solutions for <strong>Bulk LPG, bulk cargo, general goods, and temperature-controlled logistics</strong>.</p>
+      <p>At KMS Transports, we do more than move goods — we help businesses stay connected, supplied, and moving forward.</p>
+      <div class="about-stats">
+        <div class="stat-box"><div class="num">1970</div><div class="lbl">Year Founded</div></div>
+        <div class="stat-box"><div class="num">125+</div><div class="lbl">Fleet Vehicles</div></div>
+        <div class="stat-box"><div class="num">200+</div><div class="lbl">Professionals</div></div>
+        <div class="stat-box"><div class="num">4+</div><div class="lbl">OMC Partners</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-label">Our Journey</div>
+      <div class="divider"></div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">1970</div>
+          <h4>The Foundation</h4>
+          <p>Founded by <strong>Mr. Marappan</strong> in Namakkal, Tamil Nadu — beginning with a single truck and laying the foundation for a trusted transport legacy.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1987</div>
+          <h4>Bulk LPG Expansion</h4>
+          <p>Under <strong>Mr. Subramanian</strong>, Managing Director, the company expanded into Bulk LPG transportation — establishing a strong presence in specialised logistics.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2022</div>
+          <h4>General Cargo &amp; Reefer Logistics</h4>
+          <p>Further expansion into General Cargo and Reefer Logistics, serving a wider range of industries with efficient, temperature-sensitive transport solutions.</p>
+        </div>
+      </div>
+      <div class="leadership">
+        <h4>Led by Legacy. Driven by Trust.</h4>
+        <p>Under the guidance of <strong>Mr. Subramanian Marappan</strong>, KMS Transports continues to move India with reliability, safety, and unwavering commitment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="sec-label">What We Do</div>
+  <div class="divider"></div>
+  <div class="sec-title">Our Services</div>
+  <p class="sec-sub">Specialised transportation solutions built around safety, reliability, and operational efficiency — from energy movement to cold-chain logistics.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <img src="3.jpeg" alt="LPG Transportation" style="width:100%; height:180px; object-fit:cover;">
+      <div class="content">
+        <h3>LPG Transportation</h3>
+        <p>Dedicated Bulk LPG transportation with a strong focus on safety, compliance, and timely delivery. Supported by trained drivers, route discipline, vehicle readiness, and strict adherence to operational standards.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="4.jpeg" alt="General Cargo" style="width:100%; height:180px; object-fit:cover;">
+      <div class="content">
+        <h3>General Cargo</h3>
+        <p>Dependable general cargo transportation for commercial, industrial, and business goods across regional and interstate routes — with consistent delivery schedules and secure handling throughout transit.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="5.jpeg" alt="Reefer Trucks" style="width:100%; height:180px; object-fit:cover;">
+      <div class="content">
+        <h3>Reefer Trucks</h3>
+        <p>Temperature-controlled transport for perishable and sensitive goods. We help businesses maintain product quality, freshness, and transit integrity throughout every stage of delivery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMERS -->
+<section class="customers" id="customers">
+  <div class="sec-label">Our Valued Clients</div>
+  <div class="divider"></div>
+  <div class="sec-title">Trusted by India's Biggest Oil Majors</div>
+  <p class="sec-sub">We are proud to be an authorised logistics partner for India's leading oil marketing companies and energy sector businesses.</p>
+
+  <div class="customers-grid">
+
+    <!-- IOCL -->
+    <div class="customer-card">
+      <img src="Indian oil logo.jpeg" alt="Indian Oil Corporation" style="width:140px; height:100px; object-fit:contain; margin-bottom:8px;">
+      <span>Indian Oil Corporation</span>
+    </div>
+
+    <!-- HPCL -->
+    <div class="customer-card">
+      <img src="HP Logo.jpeg" alt="Hindustan Petroleum" style="width:140px; height:100px; object-fit:contain; margin-bottom:8px;">
+      <span>Hindustan Petroleum</span>
+    </div>
+
+    <!-- Confidence Petroleum -->
+    <div class="customer-card">
+      <img src="confidence logo.jpeg" alt="Confidence Petroleum" style="width:140px; height:100px; object-fit:contain; margin-bottom:8px;">
+      <span>Confidence Petroleum</span>
+    </div>
+
+    <!-- BPCL -->
+    <div class="customer-card">
+      <img src="Bharath Petroleum logo.jpeg" alt="Bharat Petroleum" style="width:140px; height:100px; object-fit:contain; margin-bottom:8px;">
+      <span>Bharat Petroleum</span>
+    </div>
+
+    <!-- Extra -->
+    <div class="customer-extra">
+      <div class="cex-icon">🏭</div>
+      <div>
+        <h4>Individual Bottlers &amp; Industrial Factories</h4>
+        <p>Beyond the major oil corporations, KMS Transports also serves individual LPG bottlers and industrial factories requiring dependable bulk cargo and logistics support across Tamil Nadu and Karnataka.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET -->
+<section class="fleet" id="fleet">
+  <div class="sec-label">Our Fleet</div>
+  <div class="divider"></div>
+  <div class="sec-title">Built for Every Load</div>
+  <p class="sec-sub">A versatile fleet supporting LPG transportation, general cargo, and temperature-controlled logistics across India. Every vehicle is maintained for safety, reliability, and operational efficiency.</p>
+  <div class="fleet-grid">
+    <div class="fleet-card">
+      <img src="1.jpeg" alt="12 MT LPG Tanker" style="width:100%; height:160px; object-fit:cover;">
+      <div class="content">
+        <h3>12 MT LPG Tanker</h3>
+        <p>Built for the safe and efficient transportation of Bulk LPG and Auto LPG, supported by compliant design and dependable road performance.</p>
+        <span class="fleet-tag">LPG</span>
+      </div>
+    </div>
+    <div class="fleet-card">
+      <img src="2.jpeg" alt="18 MT LPG Tanker" style="width:100%; height:160px; object-fit:cover;">
+      <div class="content">
+        <h3>18 MT LPG Tanker</h3>
+        <p>Designed for larger-volume LPG movement with a focus on safe handling, route reliability, and operational consistency.</p>
+        <span class="fleet-tag">LPG</span>
+      </div>
+    </div>
+    <div class="fleet-card">
+      <img src="3.jpeg" alt="21 MT LPG Tanker" style="width:100%; height:160px; object-fit:cover;">
+      <div class="content">
+        <h3>21 MT LPG Tanker</h3>
+        <p>A high-capacity solution for Bulk LPG transportation, suitable for long-distance and industrial delivery requirements.</p>
+        <span class="fleet-tag">LPG</span>
+      </div>
+    </div>
+    <div class="fleet-card">
+      <img src="4.jpeg" alt="21 MT Reefer Truck" style="width:100%; height:160px; object-fit:cover;">
+      <div class="content">
+        <h3>21 MT Reefer Truck</h3>
+        <p>Temperature-controlled transport for perishable and sensitive goods, ensuring product integrity throughout the journey.</p>
+        <span class="fleet-tag">Reefer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section class="safety" id="safety">
+  <div class="sec-label">Safety First. Always.</div>
+  <div class="divider"></div>
+  <div class="sec-title">Our Safety Commitment</div>
+  <p class="sec-sub">From vehicle readiness and route planning to driver discipline and cargo handling, we follow a structured approach ensuring every journey is completed with the highest level of care.</p>
+  <div class="safety-grid">
+    <div class="safety-item">
+      <div class="si">👷</div>
+      <h4>Driver Training &amp; Discipline</h4>
+      <p>Our drivers and staff are trained to follow disciplined transport practices, safety procedures, and route protocols — with emphasis on responsible driving and load handling.</p>
+    </div>
+    <div class="safety-item">
+      <div class="si">🔧</div>
+      <h4>Vehicle Maintenance &amp; Readiness</h4>
+      <p>Every vehicle is regularly inspected and maintained to ensure roadworthiness and performance. Preventive maintenance and routine checks are a key part of our operations.</p>
+    </div>
+    <div class="safety-item">
+      <div class="si">📋</div>
+      <h4>Compliance &amp; Safety Standards</h4>
+      <p>We maintain a strong focus on compliance, operational procedures, and transport safety standards to ensure every movement is managed responsibly and efficiently.</p>
+    </div>
+    <div class="safety-item">
+      <div class="si">🚨</div>
+      <h4>Emergency Preparedness</h4>
+      <p>Our team is trained to respond with discipline and awareness in situations that require immediate action — preparedness is an essential part of safe transport operations.</p>
+    </div>
+  </div>
+  <div class="safety-footer">
+    <p>"At KMS Transports, safety is more than a process — it is a responsibility we carry with every load, every vehicle, and every journey."</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="sec-label">Reach Us</div>
+  <div class="divider"></div>
+  <div class="sec-title">Contact Us</div>
+  <p class="sec-sub">Whether you need Bulk LPG transport, general cargo movement, or reefer logistics — our team is ready to support your requirements.</p>
+
+  <div class="contact-grid">
+    <div class="offices">
+
+      <div class="office-card">
+        <h3>Head Office</h3>
+        <span class="office-badge">Namakkal, Tamil Nadu — Headquarters</span>
+        <address>
+          KMS Transports<br>
+          20/3 KMS Complex, Thuraiyur Road,<br>
+          Namakkal, Tamil Nadu – 637001
+        </address>
+        <div class="contact-people">
+          <div class="cp"><span class="name">Nithin</span><span class="num">94455 – 59797</span></div>
+          <div class="cp"><span class="name">Senthilkumar</span><span class="num">94432 – 70097</span></div>
+        </div>
+      </div>
+
+      <div class="office-card">
+        <h3>Branch Office</h3>
+        <span class="office-badge">Mangalore, Karnataka — Branch</span>
+        <address>
+          KMS Transports<br>
+          Sri Mahalaxmi Auto Parts,<br>
+          Near BASF Bala, Mangalore – 575030
+        </address>
+        <div class="contact-people">
+          <div class="cp"><span class="name">Amjathali</span><span class="num">94438 – 40097</span></div>
+          <div class="cp"><span class="name">Divakar</span><span class="num">94484 – 30097</span></div>
+        </div>
+      </div>
+
+      <div class="office-card" style="border-top-color:#2980b9;">
+        <h3>General Enquiries</h3>
+        <span class="office-badge" style="color:#2980b9;">Email &amp; Online</span>
+        <address>
+          <strong style="color:var(--navy);">Email:</strong> info@kmstransports.in<br>
+          <strong style="color:var(--navy);">Operations:</strong> 24 × 7
+        </address>
+      </div>
+
+    </div>
+
+    <div class="contact-form">
+      <h3>Send an Enquiry</h3>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your Name">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX">
+      </div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select>
+          <option value="">Select a service…</option>
+          <option>Bulk LPG Transportation</option>
+          <option>General Cargo</option>
+          <option>Reefer / Cold-Chain Logistics</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your logistics requirements…"></textarea>
+      </div>
+      <a href="mailto:info@kmstransports.in" class="btn btn-full">Send Enquiry</a>
+      <p class="form-note">Or email directly: <a href="mailto:info@kmstransports.in" style="color:var(--gold);">info@kmstransports.in</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="ft-logo">KMS TRANSPORTS</div>
+    <div class="ft-sub">Delivering Energy, Connecting India</div>
+    <div style="margin-top:8px;">© 2025 KMS Transports. All rights reserved.</div>
+  </div>
+  <div style="text-align:right;">
+    <div>Namakkal, Tamil Nadu &amp; Mangalore, Karnataka</div>
+    <div style="margin-top:6px;"><a href="mailto:info@kmstransports.in">info@kmstransports.in</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
